@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Antrian</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+
+      --color-a: #0052cc;
+      --color-b: #2e7d32;
+      --color-c: #ef6c00;
+      --color-d: #6a1b9a;
+      --color-e: #00838f;
+
+      --btn-a: #deebff;
+      --btn-b: #e8f5e9;
+      --btn-c: #ffe0b2;
+      --btn-d: #f3e5f5;
+      --btn-e: #e0f7fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: #fafafa;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    /* HEADER */
+    .header {
+      background: #0052cc;
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* NOMOR TERAKHIR */
+    .summary-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .summary-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .summary-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      background: white;
+    }
+
+    .summary-item .letter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-item .value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .summary-item .label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* COUNTER GRID */
+    .counter-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .counter-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .counter-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .counter-header {
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .counter-body {
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .loket-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+    }
+
+    /* TOMBOL - DAN + */
+    .button-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .counter-btn {
+      width: 100%;
+      height: 38px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      transition: transform 0.1s ease, opacity 0.1s ease;
+    }
+
+    .counter-btn:active {
+      transform: scale(0.93);
+      opacity: 0.75;
+    }
+
+    /* Tombol minus */
+    .minus-btn {
+      background: #f1f3f5;
+      color: #4b5563;
+    }
+
+    /* Tombol plus */
+    .plus-btn {
+      color: white;
+    }
+
+    /* WARNA A */
+    .card-a .counter-header {
+      background: var(--color-a);
+    }
+
+    .card-a .loket-title {
+      color: var(--color-a);
+    }
+
+    .card-a .plus-btn {
+      background: var(--color-a);
+    }
+
+    .summary-a .letter,
+    .summary-a .value {
+      color: var(--color-a);
+    }
+
+    /* WARNA B */
+    .card-b .counter-header {
+      background: var(--color-b);
+    }
+
+    .card-b .loket-title {
+      color: var(--color-b);
+    }
+
+    .card-b .plus-btn {
+      background: var(--color-b);
+    }
+
+    .summary-b .letter,
+    .summary-b .value {
+      color: var(--color-b);
+    }
+
+    /* WARNA C */
+    .card-c .counter-header {
+      background: var(--color-c);
+    }
+
+    .card-c .loket-title {
+      color: var(--color-c);
+    }
+
+    .card-c .plus-btn {
+      background: var(--color-c);
+    }
+
+    .summary-c .letter,
+    .summary-c .value {
+      color: var(--color-c);
+    }
+
+    /* WARNA D */
+    .card-d .counter-header {
+      background: var(--color-d);
+    }
+
+    .card-d .loket-title {
+      color: var(--color-d);
+    }
+
+    .card-d .plus-btn {
+      background: var(--color-d);
+    }
+
+    .summary-d .letter,
+    .summary-d .value {
+      color: var(--color-d);
+    }
+
+    /* WARNA E */
+    .card-e .counter-header {
+      background: var(--color-e);
+    }
+
+    .card-e .loket-title {
+      color: var(--color-e);
+    }
+
+    .card-e .plus-btn {
+      background: var(--color-e);
+    }
+
+    .summary-e .letter,
+    .summary-e .value {
+      color: var(--color-e);
+    }
+
+    /* INFO */
+    .info-box {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      color: #4b5563;
+      font-size: 0.8rem;
+    }
+
+    .info-icon {
+      background: #0052cc;
+      color: white;
+      border-radius: 50%;
+
+      width: 20px;
+      height: 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      flex-shrink: 0;
+    }
+
+    .info-text b {
+      color: #0052cc;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 360px) {
+      .content {
+        padding: 12px;
+      }
+
+      .counter-grid-3,
+      .counter-grid-2 {
+        gap: 8px;
+      }
+
+      .counter-number {
+        font-size: 2rem;
+      }
+
+      .summary-item .value {
+        font-size: 0.95rem;
+      }
+
+      .counter-btn {
+        height: 36px;
+      }
+    }
+  </style>
+<link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0052cc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Counter Antrian">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <header class="header">
+
+      <button class="icon-btn">
+        <span class="material-symbols-outlined">
+          menu
+        </span>
+      </button>
+
+      <h1>Counter Antrian</h1>
+
+      <button class="icon-btn">
+        <span class="material-symbols-outlined">
+          settings
+        </span>
+      </button>
+
+    </header>
+
+
+    <main class="content">
+
+      <!-- NOMOR TERAKHIR -->
+      <section class="summary-card">
+
+        <div class="summary-title">
+          Nomor Terakhir (A - E)
+        </div>
+
+        <div class="summary-grid">
+
+          <div class="summary-item summary-a">
+            <div class="letter">A</div>
+            <div class="value" id="summary-a">A0</div>
+            <div class="label">Terakhir</div>
+          </div>
+
+          <div class="summary-item summary-b">
+            <div class="letter">B</div>
+            <div class="value" id="summary-b">B0</div>
+            <div class="label">Terakhir</div>
+          </div>
+
+          <div class="summary-item summary-c">
+            <div class="letter">C</div>
+            <div class="value" id="summary-c">C0</div>
+            <div class="label">Terakhir</div>
+          </div>
+
+          <div class="summary-item summary-d">
+            <div class="letter">D</div>
+            <div class="value" id="summary-d">D0</div>
+            <div class="label">Terakhir</div>
+          </div>
+
+          <div class="summary-item summary-e">
+            <div class="letter">E</div>
+            <div class="value" id="summary-e">E0</div>
+            <div class="label">Terakhir</div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- LOKET A B C -->
+      <section class="counter-grid-3">
+
+        <!-- LOKET A -->
+        <div class="counter-card card-a">
+
+          <div class="counter-header">
+            A
+          </div>
+
+          <div class="counter-body">
+
+            <div class="loket-title">
+              Loket A
+            </div>
+
+            <div class="counter-number" id="num-a">
+              0
+            </div>
+
+            <div class="button-group">
+
+              <!-- MINUS -->
+              <button
+                class="counter-btn minus-btn"
+                onclick="decrement('a')"
+                aria-label="Kurangi antrian A"
+              >
+                <span class="material-symbols-outlined">
+                  remove
+                </span>
+              </button>
+
+              <!-- PLUS -->
+              <button
+                class="counter-btn plus-btn"
+                onclick="increment('a')"
+                aria-label="Tambah antrian A"
+              >
+                <span class="material-symbols-outlined">
+                  add
+                </span>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- LOKET B -->
+        <div class="counter-card card-b">
+
+          <div class="counter-header">
+            B
+          </div>
+
+          <div class="counter-body">
+
+            <div class="loket-title">
+              Loket B
+            </div>
+
+            <div class="counter-number" id="num-b">
+              0
+            </div>
+
+            <div class="button-group">
+
+              <!-- MINUS -->
+              <button
+                class="counter-btn minus-btn"
+                onclick="decrement('b')"
+                aria-label="Kurangi antrian B"
+              >
+                <span class="material-symbols-outlined">
+                  remove
+                </span>
+              </button>
+
+              <!-- PLUS -->
+              <button
+                class="counter-btn plus-btn"
+                onclick="increment('b')"
+                aria-label="Tambah antrian B"
+              >
+                <span class="material-symbols-outlined">
+                  add
+                </span>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- LOKET C -->
+        <div class="counter-card card-c">
+
+          <div class="counter-header">
+            C
+          </div>
+
+          <div class="counter-body">
+
+            <div class="loket-title">
+              Loket C
+            </div>
+
+            <div class="counter-number" id="num-c">
+              0
+            </div>
+
+            <div class="button-group">
+
+              <!-- MINUS -->
+              <button
+                class="counter-btn minus-btn"
+                onclick="decrement('c')"
+                aria-label="Kurangi antrian C"
+              >
+                <span class="material-symbols-outlined">
+                  remove
+                </span>
+              </button>
+
+              <!-- PLUS -->
+              <button
+                class="counter-btn plus-btn"
+                onclick="increment('c')"
+                aria-label="Tambah antrian C"
+              >
+                <span class="material-symbols-outlined">
+                  add
+                </span>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- LOKET D E -->
+      <section class="counter-grid-2">
+
+        <!-- LOKET D -->
+        <div class="counter-card card-d">
+
+          <div class="counter-header">
+            D
+          </div>
+
+          <div class="counter-body">
+
+            <div class="loket-title">
+              Loket D
+            </div>
+
+            <div class="counter-number" id="num-d">
+              0
+            </div>
+
+            <div class="button-group">
+
+              <!-- MINUS -->
+              <button
+                class="counter-btn minus-btn"
+                onclick="decrement('d')"
+                aria-label="Kurangi antrian D"
+              >
+                <span class="material-symbols-outlined">
+                  remove
+                </span>
+              </button>
+
+              <!-- PLUS -->
+              <button
+                class="counter-btn plus-btn"
+                onclick="increment('d')"
+                aria-label="Tambah antrian D"
+              >
+                <span class="material-symbols-outlined">
+                  add
+                </span>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- LOKET E -->
+        <div class="counter-card card-e">
+
+          <div class="counter-header">
+            E
+          </div>
+
+          <div class="counter-body">
+
+            <div class="loket-title">
+              Loket E
+            </div>
+
+            <div class="counter-number" id="num-e">
+              0
+            </div>
+
+            <div class="button-group">
+
+              <!-- MINUS -->
+              <button
+                class="counter-btn minus-btn"
+                onclick="decrement('e')"
+                aria-label="Kurangi antrian E"
+              >
+                <span class="material-symbols-outlined">
+                  remove
+                </span>
+              </button>
+
+              <!-- PLUS -->
+              <button
+                class="counter-btn plus-btn"
+                onclick="increment('e')"
+                aria-label="Tambah antrian E"
+              >
+                <span class="material-symbols-outlined">
+                  add
+                </span>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- INFO -->
+      <div class="info-box">
+
+        <div class="info-icon">
+          i
+        </div>
+
+        <div class="info-text">
+          Gunakan tombol <b>+</b> untuk menambah dan <b>−</b> untuk mengurangi nomor antrian.
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <script>
+
+    // Nomor awal semua loket
+    const queueData = {
+      a: 0,
+      b: 0,
+      c: 0,
+      d: 0,
+      e: 0
+    };
+
+
+    // Tambah nomor
+    function increment(loket) {
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          queueData,
+          loket
+        )
+      ) {
+
+        queueData[loket]++;
+
+        updateUI(loket);
+
+      }
+    }
+
+
+    // Kurangi nomor
+    function decrement(loket) {
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          queueData,
+          loket
+        )
+      ) {
+
+        // Tidak boleh kurang dari 0
+        if (queueData[loket] > 0) {
+
+          queueData[loket]--;
+
+          updateUI(loket);
+
+        }
+      }
+    }
+
+
+    // Update angka
+    function updateUI(loket) {
+
+      const value = queueData[loket];
+
+      localStorage.setItem('counterAntrian', JSON.stringify(queueData));
+
+      // Angka pada kartu
+      document.getElementById(
+        `num-${loket}`
+      ).innerText = value;
+
+      // Nomor terakhir di bagian atas
+      document.getElementById(
+        `summary-${loket}`
+      ).innerText =
+        `${loket.toUpperCase()}${value}`;
+    }
+
+  </script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .catch(err => console.log('Service Worker gagal:', err));
+    });
+  }
+</script>
+</body>
+</html>
